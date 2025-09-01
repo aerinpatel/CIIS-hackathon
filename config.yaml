@@ -1,0 +1,80 @@
+thresholds:
+  max_activities: 30
+  max_services: 25
+  high_native_libs: 20
+  medium_native_libs: 15
+
+weights:
+  static_weight: 0.4
+  behavioral_weight: 0.3
+  trust_weight: 0.3
+  trust_layers:
+    certificate: 0.4
+    hash: 0.2
+    signature: 0.25
+    behavioral: 0.15
+
+policies:
+  permission_contexts:
+    android.permission.SEND_SMS:
+      risk: "high"
+      legitimate_use: ["banking", "2fa", "verification", "payment"]
+      context_check: true
+      description: "Can send SMS messages (used for 2FA, payment verification)"
+    android.permission.RECEIVE_SMS:
+      risk: "high"
+      legitimate_use: ["banking", "2fa", "verification", "payment"]
+      context_check: true
+      description: "Can read SMS messages (used for 2FA, payment verification)"
+    android.permission.READ_SMS:
+      risk: "high"
+      legitimate_use: ["banking", "2fa", "verification", "payment"]
+      context_check: true
+      description: "Can read SMS messages (used for 2FA, payment verification)"
+    android.permission.CAMERA:
+      risk: "medium"
+      legitimate_use: ["banking", "qr_scanner", "document_scanner", "photo_id", "healthcare", "education"]
+      context_check: true
+      description: "Can access camera (used for QR scanning, document scanning, photo ID)"
+    android.permission.RECORD_AUDIO:
+      risk: "medium"
+      legitimate_use: ["voice_commands", "voice_notes", "accessibility", "healthcare", "education"]
+      context_check: true
+      description: "Can record audio (used for voice commands, accessibility, learning)"
+    android.permission.ACCESS_FINE_LOCATION:
+      risk: "medium"
+      legitimate_use: ["banking", "payment", "location_based_services", "healthcare", "government"]
+      context_check: true
+      description: "Can access precise location (used for location-based services, nearby services)"
+    android.permission.ACCESS_COARSE_LOCATION:
+      risk: "medium"
+      legitimate_use: ["banking", "payment", "location_based_services", "healthcare", "government"]
+      context_check: true
+      description: "Can access approximate location (used for location-based services, nearby services)"
+    android.permission.READ_CONTACTS:
+      risk: "high"
+      legitimate_use: ["social", "messaging", "contact_sync", "payment", "healthcare"]
+      context_check: true
+      description: "Can read contacts (used for social features, contact sync, easy payments)"
+    android.permission.READ_EXTERNAL_STORAGE:
+      risk: "medium"
+      legitimate_use: ["document_scanning", "file_management", "education", "government"]
+      context_check: true
+      description: "Can read external storage (used for document scanning, file management)"
+    android.permission.WRITE_EXTERNAL_STORAGE:
+      risk: "medium"
+      legitimate_use: ["document_saving", "file_management", "education", "government"]
+      context_check: true
+      description: "Can write to external storage (used for saving documents, file management)"
+    android.permission.SYSTEM_ALERT_WINDOW:
+      risk: "high"
+      legitimate_use: ["accessibility", "overlay_services"]
+      context_check: true
+      description: "Can display over other apps (used for accessibility, overlays)"
+    android.permission.BIND_ACCESSIBILITY_SERVICE:
+      risk: "high"
+      legitimate_use: ["accessibility", "assistive_technology"]
+      context_check: true
+      description: "Can control accessibility services (used for assistive technology)"
+
+
